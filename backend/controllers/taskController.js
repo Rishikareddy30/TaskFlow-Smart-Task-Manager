@@ -1,4 +1,4 @@
-
+const mongoose = require("mongoose");
 const Task = require("../models/Task");
 
 // @desc    Get all tasks
@@ -8,9 +8,17 @@ const getTasks = async (req, res) => {
   try {
     const tasks = await Task.find().sort({ createdAt: -1 });
     res.status(200).json(tasks);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  }  catch (error) {
+  if (error.name === "ValidationError") {
+    const messages = Object.values(error.errors).map(e => e.message);
+    return res.status(400).json({ message: messages.join(", ") });
   }
+  if (error.name === "CastError") {
+    return res.status(400).json({ message: "Invalid input value" });
+  }
+  console.error(error);
+  res.status(500).json({ message: "Server error" });
+}
 };
 
 // @desc    Create a new task
@@ -35,14 +43,28 @@ const createTask = async (req, res) => {
 
     res.status(201).json(task);
   } catch (error) {
-    res.status(400).json({ message: error.message });
+  if (error.name === "ValidationError") {
+    const messages = Object.values(error.errors).map(e => e.message);
+    return res.status(400).json({ message: messages.join(", ") });
   }
+  if (error.name === "CastError") {
+    return res.status(400).json({ message: "Invalid input value" });
+  }
+  console.error(error);
+  res.status(500).json({ message: "Server error" });
+}
 };
 
 // @desc    Update a task
 // @route   PUT /api/tasks/:id
 const updateTask = async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid task ID"
+      });
+    }
+
     const task = await Task.findByIdAndUpdate(
       req.params.id,
       req.body,
@@ -57,14 +79,28 @@ const updateTask = async (req, res) => {
 
     res.status(200).json(task);
   } catch (error) {
-    res.status(400).json({ message: error.message });
+  if (error.name === "ValidationError") {
+    const messages = Object.values(error.errors).map(e => e.message);
+    return res.status(400).json({ message: messages.join(", ") });
   }
+  if (error.name === "CastError") {
+    return res.status(400).json({ message: "Invalid input value" });
+  }
+  console.error(error);
+  res.status(500).json({ message: "Server error" });
+}
 };
 
 // @desc    Delete a task
 // @route   DELETE /api/tasks/:id
 const deleteTask = async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid task ID"
+      });
+    }
+
     const task = await Task.findByIdAndDelete(req.params.id);
 
     if (!task) {
@@ -77,8 +113,16 @@ const deleteTask = async (req, res) => {
       message: "Task deleted successfully",
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+  if (error.name === "ValidationError") {
+    const messages = Object.values(error.errors).map(e => e.message);
+    return res.status(400).json({ message: messages.join(", ") });
   }
+  if (error.name === "CastError") {
+    return res.status(400).json({ message: "Invalid input value" });
+  }
+  console.error(error);
+  res.status(500).json({ message: "Server error" });
+}
 };
 
 module.exports = {

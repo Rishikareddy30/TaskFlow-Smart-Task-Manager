@@ -113,10 +113,38 @@ The following features have been manually tested:
 ![Edit Task](screenshots/edit-task.png)
 Screenshots will be added here.
 
+### Code0 Activity Evidence
+
+![Code0 Activity 1 - Backend ID Validation](screenshots/code0-activity-1.png)
+
+![Code0 Activity 1 - PUT Test](screenshots/code0-put-test.png)
+
+![Code0 Activity 1 - DELETE Test](screenshots/code0-delete-test.png)
+
+![Code0 Activity 2 - Empty Title Validation](screenshots/code0-activity-2-validation-test.png)
+
+![Code0 Activity 2 - Invalid Priority Validation](screenshots/code0-activity-2-invalid-priority.png)
+
 ## AI Tool Usage
 
-AI assistance was used during development for selected coding and debugging activities. Code suggestions were reviewed and tested independently before being incorporated.
+AI tools were used during development to support code review, debugging, and error-handling improvements. All suggestions were reviewed, and changes were independently tested before being accepted.
 
+### Code0 Activities
+
+**Activity 1: Backend Task ID Validation**
+- Used Code0 to review backend task ID validation.
+- Added MongoDB ObjectId validation to the update and delete controllers.
+- Independent verification: Tested invalid task IDs using Thunder Client and confirmed HTTP 400 responses.
+
+**Activity 2: Backend Error Handling**
+- Used Code0 to review backend validation and error-handling practices.
+- Improved error handling in all four task controller functions (`getTasks`, `createTask`, `updateTask`, and `deleteTask`).
+- Added handling for Mongoose validation errors, cast errors, and unexpected server errors.
+- Independent verification: Tested empty task titles and invalid priority values using Thunder Client. Both returned HTTP 400 with readable error messages.
+
+### Independent Verification
+
+All implemented changes were manually reviewed and tested. Existing CRUD functionality was preserved and tested during development.
 ## Author
 
 Developed as a MERN stack project for the Frigga Cloud Software Developer Intern assessment.
