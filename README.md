@@ -155,3 +155,17 @@ All implemented changes were manually reviewed and tested. Existing CRUD functio
 ## Author
 
 Developed as a MERN stack project for the Frigga Cloud Software Developer Intern assessment.
+
+## Known Limitations
+
+- The application currently does not include user authentication or individual user accounts.
+- Tasks are stored in a shared MongoDB collection.
+- The application requires a running backend server and an active MongoDB connection.
+- The frontend has basic validation and error handling; more advanced loading indicators and success notifications could be added in future improvements.
+
+## Future Improvements
+
+- Add user registration and login.
+- Add user-specific task management.
+- Improve user feedback with success messages and loading indicators.
+- Deploy the application for public access.
