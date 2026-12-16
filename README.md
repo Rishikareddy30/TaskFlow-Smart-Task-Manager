@@ -104,7 +104,13 @@ The following features have been manually tested:
 - Form validation
 
 ## Screenshots
+![Dashboard](screenshots/dashboard.png)
 
+![Add Task](screenshots/add-task.png)
+
+![Filters](screenshots/filters.png)
+
+![Edit Task](screenshots/edit-task.png)
 Screenshots will be added here.
 
 ## AI Tool Usage
