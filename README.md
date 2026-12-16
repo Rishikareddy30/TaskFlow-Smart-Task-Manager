@@ -125,6 +125,8 @@ Screenshots will be added here.
 
 ![Code0 Activity 2 - Invalid Priority Validation](screenshots/code0-activity-2-invalid-priority.png)
 
+![Code0 Activity 3 - Frontend Code Review](screenshots/code0-activity-3-review.png)
+
 ## AI Tool Usage
 
 AI tools were used during development to support code review, debugging, and error-handling improvements. All suggestions were reviewed, and changes were independently tested before being accepted.
@@ -142,6 +144,11 @@ AI tools were used during development to support code review, debugging, and err
 - Added handling for Mongoose validation errors, cast errors, and unexpected server errors.
 - Independent verification: Tested empty task titles and invalid priority values using Thunder Client. Both returned HTTP 400 with readable error messages.
 
+**Activity 3: Frontend Code Review**
+- Used Code0 to review frontend validation, API error handling, and task management in `frontend/src/App.jsx` and `frontend/src/app.css`.
+- Code0 identified areas for improvement, including priority validation, mutation loading indicators, and feedback messages.
+- This was a review-only activity; no files were modified.
+- Independent verification: Manually tested frontend features, including task creation, editing, deletion, search, filters, and empty-title validation.
 ### Independent Verification
 
 All implemented changes were manually reviewed and tested. Existing CRUD functionality was preserved and tested during development.
